@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import signal
 
-from ...array_types import FloatArray
 from ...band import Band
 from ..iir_filter import IIRFilter
 
@@ -55,7 +55,7 @@ class ChebyshevType2Filter(IIRFilter):
             )
 
     @override
-    def _design(self) -> FloatArray:
+    def _design(self) -> Float64Array:
         return np.asarray(
             signal.cheby2(
                 self.order,

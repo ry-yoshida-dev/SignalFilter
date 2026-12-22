@@ -1,6 +1,7 @@
 """Typed digital filters for signal analysis."""
 
-from .array_types import BoolArray, ComplexArray, FloatArray
+from array_type import BoolArray, Complex128Array, Float64Array
+
 from .band import Band
 from .band_type import BandType
 from .boundary import Boundary
@@ -40,10 +41,10 @@ __all__ = [
     "ButterworthFilter",
     "ChebyshevType1Filter",
     "ChebyshevType2Filter",
-    "ComplexArray",
+    "Complex128Array",
     "EllipticFilter",
     "FIRFilter",
-    "FloatArray",
+    "Float64Array",
     "FrequencyResponse",
     "FrequencySelectiveFilter",
     "HampelFilter",

@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import BoolArray, Float64Array
 from numpy.typing import ArrayLike
 
 from .._samples import as_samples
-from ..array_types import BoolArray, FloatArray
 from ..sliding_window_filter import SlidingWindowFilter
 
 # Scales the median absolute deviation to the standard deviation of normal noise.
@@ -81,20 +81,20 @@ class HampelFilter(SlidingWindowFilter):
         return is_outlier
 
     @override
-    def _filter(self, samples: FloatArray) -> FloatArray:
+    def _filter(self, samples: Float64Array) -> Float64Array:
         medians, is_outlier = self._medians_and_outliers(samples)
         samples[is_outlier] = medians[is_outlier]
         return samples
 
-    def _medians_and_outliers(self, samples: FloatArray) -> tuple[FloatArray, BoolArray]:
+    def _medians_and_outliers(self, samples: Float64Array) -> tuple[Float64Array, BoolArray]:
         windows = self._windows(samples)
-        medians: FloatArray = np.empty_like(samples)
-        deviations: FloatArray = np.empty_like(samples)
+        medians: Float64Array = np.empty_like(samples)
+        deviations: Float64Array = np.empty_like(samples)
         values_per_sample = max(1, samples[0].size) * self.window_length
         chunk_length = max(1, _CHUNK_ELEMENTS // values_per_sample)
         for start in range(0, samples.shape[0], chunk_length):
             chunk = slice(start, start + chunk_length)
-            chunk_medians: FloatArray = np.median(windows[chunk], axis=-1)
+            chunk_medians: Float64Array = np.median(windows[chunk], axis=-1)
             medians[chunk] = chunk_medians
             deviations[chunk] = np.median(
                 np.abs(windows[chunk] - chunk_medians[..., np.newaxis]), axis=-1

@@ -5,9 +5,9 @@ from functools import cached_property
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import signal
 
-from ...array_types import FloatArray
 from ...band import Band
 from ..fir_filter import FIRFilter
 
@@ -89,7 +89,7 @@ class KaiserFIRFilter(FIRFilter):
         return int(taps) | 1, float(beta)
 
     @override
-    def _design(self) -> FloatArray:
+    def _design(self) -> Float64Array:
         taps, beta = self._kaiser_parameters
         return np.asarray(
             signal.firwin(

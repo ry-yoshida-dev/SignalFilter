@@ -11,14 +11,14 @@ import pytest
 from signal_filter import (
     Band,
     BandType,
-    FloatArray,
+    Float64Array,
     KaiserFIRFilter,
     Phase,
     WindowFIRFilter,
     WindowFunction,
 )
 
-type Sinusoid = Callable[[float], FloatArray]
+type Sinusoid = Callable[[float], Float64Array]
 
 SAMPLING_RATE: float = 200.0
 CAUSAL: Phase = Phase.CAUSAL

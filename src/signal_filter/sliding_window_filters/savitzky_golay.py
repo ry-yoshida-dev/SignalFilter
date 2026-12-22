@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import signal
 
 from .._parameters import require_integer
-from ..array_types import FloatArray
 from ..sliding_window_filter import SlidingWindowFilter
 
 
@@ -73,7 +73,7 @@ class SavitzkyGolayFilter(SlidingWindowFilter):
             )
 
     @override
-    def _filter(self, samples: FloatArray) -> FloatArray:
+    def _filter(self, samples: Float64Array) -> Float64Array:
         # Any mode but "interp" filters the interior alike; "nearest" also accepts short signals.
         filtered = signal.savgol_filter(
             self._pad(samples),

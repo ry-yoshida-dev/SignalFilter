@@ -5,10 +5,10 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
+from array_type import Float64Array
 from numpy.typing import ArrayLike
 
 from ._samples import as_samples
-from .array_types import FloatArray
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -34,7 +34,7 @@ class SignalFilter(ABC):
             The number of samples along the first axis.
         """
 
-    def apply(self, signal: ArrayLike) -> FloatArray:
+    def apply(self, signal: ArrayLike) -> Float64Array:
         """
         Filter a signal.
 
@@ -45,7 +45,7 @@ class SignalFilter(ABC):
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The filtered float64 signal with the same shape.
 
         Raises
@@ -59,18 +59,18 @@ class SignalFilter(ABC):
         return self._filter(samples)
 
     @abstractmethod
-    def _filter(self, samples: FloatArray) -> FloatArray:
+    def _filter(self, samples: Float64Array) -> Float64Array:
         """
         Filter validated samples.
 
         Parameters
         ----------
-        samples : FloatArray
+        samples : Float64Array
             Finite float64 samples with shape ``(n_samples, *channel_shape)``,
             at least ``minimum_length`` long, owned by the filter.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The filtered samples with the same shape.
         """

@@ -6,10 +6,10 @@ import numpy as np
 import pytest
 from numpy.typing import NDArray
 
-from signal_filter import FloatArray, SignalFilter
+from signal_filter import Float64Array, SignalFilter
 
 
-def _noisy_signal(n_samples: int, *channel_shape: int) -> FloatArray:
+def _noisy_signal(n_samples: int, *channel_shape: int) -> Float64Array:
     generator = np.random.default_rng(0)
     return generator.standard_normal((n_samples, *channel_shape)) + 5.0
 

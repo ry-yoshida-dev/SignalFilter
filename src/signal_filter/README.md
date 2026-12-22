@@ -8,7 +8,6 @@ Package root. `SignalFilter` is the abstract filter every class implements; its 
 
 | Component | Description |
 | --------- | ----------- |
-| [`array_types.py`](./array_types.py) | NumPy array type aliases (`FloatArray`, `ComplexArray`, `BoolArray`) |
 | [`_samples.py`](./_samples.py) | Private conversion and validation of input signals |
 | [`_parameters.py`](./_parameters.py) | Private validation of filter parameters |
 | [`signal_filter.py`](./signal_filter.py) | Abstract filter (`SignalFilter`) |

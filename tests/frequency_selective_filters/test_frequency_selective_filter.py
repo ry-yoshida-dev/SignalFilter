@@ -13,7 +13,7 @@ from signal_filter import (
     BesselFilter,
     ButterworthFilter,
     EllipticFilter,
-    FloatArray,
+    Float64Array,
     FrequencySelectiveFilter,
     KaiserFIRFilter,
     NotchFilter,
@@ -21,7 +21,7 @@ from signal_filter import (
     WindowFIRFilter,
 )
 
-type Sinusoid = Callable[[float], FloatArray]
+type Sinusoid = Callable[[float], Float64Array]
 type Design = Callable[[Phase], FrequencySelectiveFilter]
 
 SAMPLING_RATE: float = 200.0

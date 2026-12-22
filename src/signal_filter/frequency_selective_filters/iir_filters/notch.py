@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import signal
 
-from ...array_types import FloatArray
 from ..iir_filter import IIRFilter
 
 
@@ -46,7 +46,7 @@ class NotchFilter(IIRFilter):
             )
 
     @override
-    def _design(self) -> FloatArray:
+    def _design(self) -> Float64Array:
         numerator, denominator = signal.iirnotch(
             self.frequency, self.quality_factor, fs=self.sampling_rate
         )

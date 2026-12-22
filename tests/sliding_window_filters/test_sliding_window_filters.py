@@ -12,7 +12,7 @@ from scipy import signal as scipy_signal
 import signal_filter.sliding_window_filters.hampel as hampel_module
 from signal_filter import (
     Boundary,
-    FloatArray,
+    Float64Array,
     HampelFilter,
     MedianFilter,
     MovingAverageFilter,
@@ -26,14 +26,14 @@ _PADDING_MODES: dict[Boundary, Literal["reflect", "edge", "wrap"]] = {
 }
 
 
-def _windows(samples: FloatArray, window_length: int, boundary: Boundary) -> FloatArray:
+def _windows(samples: Float64Array, window_length: int, boundary: Boundary) -> Float64Array:
     """Every centered window, padded independently of the library with ``np.pad``."""
     half = window_length // 2
     padded = np.pad(samples, (half, half), mode=_PADDING_MODES[boundary])
     return np.lib.stride_tricks.sliding_window_view(padded, window_length)
 
 
-def _random_walk(n_samples: int) -> FloatArray:
+def _random_walk(n_samples: int) -> Float64Array:
     return np.cumsum(np.random.default_rng(1).standard_normal(n_samples))
 
 

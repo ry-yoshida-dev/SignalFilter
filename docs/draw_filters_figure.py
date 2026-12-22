@@ -48,7 +48,7 @@ from signal_filter import (
     ChebyshevType1Filter,
     ChebyshevType2Filter,
     EllipticFilter,
-    FloatArray,
+    Float64Array,
     FrequencySelectiveFilter,
     HampelFilter,
     KaiserFIRFilter,
@@ -199,9 +199,9 @@ class FilterComparisonFigure:
         self,
         maker: MatplotGraphMaker,
         index: int,
-        time: FloatArray,
-        noisy: FloatArray,
-        clean: FloatArray,
+        time: Float64Array,
+        noisy: Float64Array,
+        clean: Float64Array,
         runs: list[tuple[str, SignalFilter]],
     ) -> None:
         maker.scatter(

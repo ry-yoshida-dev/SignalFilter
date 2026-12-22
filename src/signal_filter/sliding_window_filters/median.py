@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import ndimage
 
-from ..array_types import FloatArray
 from ..sliding_window_filter import SlidingWindowFilter
 
 
@@ -27,7 +27,7 @@ class MedianFilter(SlidingWindowFilter):
     """
 
     @override
-    def _filter(self, samples: FloatArray) -> FloatArray:
+    def _filter(self, samples: Float64Array) -> Float64Array:
         size = (self.window_length,) + (1,) * (samples.ndim - 1)
         filtered = ndimage.median_filter(self._pad(samples), size=size)
         return self._crop(np.asarray(filtered, dtype=np.float64))

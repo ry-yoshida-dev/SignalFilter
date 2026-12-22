@@ -7,9 +7,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 
 from ._parameters import require_integer
-from .array_types import FloatArray
 from .boundary import Boundary
 from .signal_filter import SignalFilter
 
@@ -58,7 +58,7 @@ class SlidingWindowFilter(SignalFilter, ABC):
         """
         return 1
 
-    def _pad(self, samples: FloatArray) -> FloatArray:
+    def _pad(self, samples: Float64Array) -> Float64Array:
         """
         Extend the signal by half a window at each end, as ``boundary`` says.
 
@@ -69,7 +69,7 @@ class SlidingWindowFilter(SignalFilter, ABC):
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The padded samples with ``window_length - 1`` more along the first axis.
         """
         half_width = self.window_length // 2
@@ -82,25 +82,25 @@ class SlidingWindowFilter(SignalFilter, ABC):
             case Boundary.WRAP:
                 return np.pad(samples, padding, mode="wrap")
 
-    def _crop(self, padded: FloatArray) -> FloatArray:
+    def _crop(self, padded: Float64Array) -> Float64Array:
         """
         Keep the samples of a padded signal that correspond to the original ones.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The padded signal without half a window at each end.
         """
         half_width = self.window_length // 2
         return padded[half_width : padded.shape[0] - half_width]
 
-    def _windows(self, samples: FloatArray) -> FloatArray:
+    def _windows(self, samples: Float64Array) -> Float64Array:
         """
         View the window centered on every sample.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             A read-only view with shape ``(n_samples, *channel_shape, window_length)``.
         """
         return np.lib.stride_tricks.sliding_window_view(

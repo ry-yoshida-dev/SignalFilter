@@ -7,9 +7,9 @@ from dataclasses import dataclass
 from typing import Literal, override
 
 import numpy as np
+from array_type import Complex128Array, Float64Array
 from numpy.typing import ArrayLike
 
-from .array_types import ComplexArray, FloatArray
 from .band import Band
 from .band_type import BandType
 from .frequency_response import FrequencyResponse
@@ -115,7 +115,7 @@ class FrequencySelectiveFilter(SignalFilter, ABC):
         return FrequencyResponse(frequencies=evaluated, response=response)
 
     @override
-    def _filter(self, samples: FloatArray) -> FloatArray:
+    def _filter(self, samples: Float64Array) -> Float64Array:
         match self.phase:
             case Phase.ZERO:
                 return self._forward_backward(samples)
@@ -167,13 +167,13 @@ class FrequencySelectiveFilter(SignalFilter, ABC):
             case BandType.BANDSTOP:
                 return "bandstop"
 
-    def _as_frequencies(self, frequencies: ArrayLike | None) -> FloatArray:
+    def _as_frequencies(self, frequencies: ArrayLike | None) -> Float64Array:
         if frequencies is None:
             return np.linspace(0.0, self.nyquist_frequency, _DEFAULT_RESPONSE_POINTS)
         array = np.asarray(frequencies)
         if array.dtype.kind not in "iuf":
             raise TypeError(f"frequencies must be real numbers, got dtype {array.dtype}")
-        evaluated: FloatArray = np.array(array, dtype=np.float64)
+        evaluated: Float64Array = np.array(array, dtype=np.float64)
         if evaluated.ndim != 1:
             raise ValueError(f"frequencies must be 1-D, got shape {evaluated.shape}")
         if not np.isfinite(evaluated).all():
@@ -200,50 +200,50 @@ class FrequencySelectiveFilter(SignalFilter, ABC):
         """
 
     @abstractmethod
-    def _forward(self, samples: FloatArray) -> FloatArray:
+    def _forward(self, samples: Float64Array) -> Float64Array:
         """
         Run the filter forward once, starting in the steady state of the first sample.
 
         Parameters
         ----------
-        samples : FloatArray
+        samples : Float64Array
             Finite samples with shape ``(n_samples, *channel_shape)``.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The filtered samples with the same shape.
         """
 
     @abstractmethod
-    def _forward_backward(self, samples: FloatArray) -> FloatArray:
+    def _forward_backward(self, samples: Float64Array) -> Float64Array:
         """
         Run the filter forward and backward over the signal padded by odd extension.
 
         Parameters
         ----------
-        samples : FloatArray
+        samples : Float64Array
             Finite samples with shape ``(n_samples, *channel_shape)``, longer than
             ``_padding_length``.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The filtered samples with the same shape.
         """
 
     @abstractmethod
-    def _transfer(self, frequencies: FloatArray) -> ComplexArray:
+    def _transfer(self, frequencies: Float64Array) -> Complex128Array:
         """
         Evaluate the transfer function of one forward pass.
 
         Parameters
         ----------
-        frequencies : FloatArray
+        frequencies : Float64Array
             Frequencies in hertz within ``[0, nyquist_frequency]``.
 
         Returns
         -------
-        ComplexArray
+        Complex128Array
             The complex gain at each frequency.
         """

@@ -14,7 +14,7 @@ from signal_filter import (
     ChebyshevType1Filter,
     ChebyshevType2Filter,
     EllipticFilter,
-    FloatArray,
+    Float64Array,
     FrequencySelectiveFilter,
     HampelFilter,
     KaiserFIRFilter,
@@ -30,10 +30,10 @@ from signal_filter import (
 SAMPLING_RATE: float = 200.0
 
 
-type Sinusoid = Callable[[float], FloatArray]
+type Sinusoid = Callable[[float], Float64Array]
 
 
-def _sinusoid(frequency: float) -> FloatArray:
+def _sinusoid(frequency: float) -> Float64Array:
     time = np.arange(2000) / SAMPLING_RATE
     return np.sin(2.0 * np.pi * frequency * time)
 

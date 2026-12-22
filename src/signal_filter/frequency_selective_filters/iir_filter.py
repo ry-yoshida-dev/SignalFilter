@@ -8,10 +8,10 @@ from functools import cached_property
 from typing import override
 
 import numpy as np
+from array_type import Complex128Array, Float64Array
 from scipy import signal
 
 from .._parameters import require_integer
-from ..array_types import ComplexArray, FloatArray
 from ..frequency_selective_filter import FrequencySelectiveFilter
 
 
@@ -27,13 +27,13 @@ class IIRFilter(FrequencySelectiveFilter, ABC):
     """
 
     @property
-    def second_order_sections(self) -> FloatArray:
+    def second_order_sections(self) -> Float64Array:
         """
         Get the designed coefficients.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             A copy with shape ``(n_sections, 6)``; each row is
             ``[b0, b1, b2, a0, a1, a2]`` of one section.
         """
@@ -56,17 +56,17 @@ class IIRFilter(FrequencySelectiveFilter, ABC):
             raise ValueError(f"order must be at least 1, got {order}")
 
     @cached_property
-    def _sections(self) -> FloatArray:
+    def _sections(self) -> Float64Array:
         return self._design()
 
     @abstractmethod
-    def _design(self) -> FloatArray:
+    def _design(self) -> Float64Array:
         """
         Design the filter.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             Second-order sections with shape ``(n_sections, 6)``.
         """
 
@@ -76,24 +76,24 @@ class IIRFilter(FrequencySelectiveFilter, ABC):
         return 3 * (2 * int(self._sections.shape[0]) + 1)
 
     @override
-    def _forward(self, samples: FloatArray) -> FloatArray:
-        steady_state: FloatArray = signal.sosfilt_zi(self._sections)
+    def _forward(self, samples: Float64Array) -> Float64Array:
+        steady_state: Float64Array = signal.sosfilt_zi(self._sections)
         channel_axes = (np.newaxis,) * (samples.ndim - 1)
         # Scale the unit-step steady state by the first sample of each channel.
-        initial: FloatArray = (
+        initial: Float64Array = (
             steady_state[(..., *channel_axes)] * samples[0][np.newaxis, np.newaxis]
         )
         filtered, _ = signal.sosfilt(self._sections, samples, axis=0, zi=initial)
         return np.asarray(filtered, dtype=np.float64)
 
     @override
-    def _forward_backward(self, samples: FloatArray) -> FloatArray:
+    def _forward_backward(self, samples: Float64Array) -> Float64Array:
         filtered = signal.sosfiltfilt(
             self._sections, samples, axis=0, padtype="odd", padlen=self._padding_length
         )
         return np.asarray(filtered, dtype=np.float64)
 
     @override
-    def _transfer(self, frequencies: FloatArray) -> ComplexArray:
+    def _transfer(self, frequencies: Float64Array) -> Complex128Array:
         _, response = signal.sosfreqz(self._sections, worN=frequencies, fs=self.sampling_rate)
         return np.asarray(response, dtype=np.complex128)

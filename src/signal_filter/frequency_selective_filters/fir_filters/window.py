@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import Literal, override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import signal
 
 from ..._parameters import require_integer
-from ...array_types import FloatArray
 from ...band import Band
 from ..fir_filter import FIRFilter
 from ..window_function import WindowFunction
@@ -53,7 +53,7 @@ class WindowFIRFilter(FIRFilter):
             raise ValueError(f"taps must be odd and at least 3, got {self.taps}")
 
     @override
-    def _design(self) -> FloatArray:
+    def _design(self) -> Float64Array:
         return np.asarray(
             signal.firwin(
                 self.taps,

@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import numpy as np
+from array_type import Float64Array
 from numpy.typing import ArrayLike
 
-from .array_types import FloatArray
 
-
-def as_samples(signal: ArrayLike, minimum_length: int) -> FloatArray:
+def as_samples(signal: ArrayLike, minimum_length: int) -> Float64Array:
     """
     Convert ``signal`` into a float64 copy with samples along the first axis.
 
@@ -30,7 +29,7 @@ def as_samples(signal: ArrayLike, minimum_length: int) -> FloatArray:
         raise ValueError(
             f"signal must have at least {minimum_length} samples, got {array.shape[0]}"
         )
-    samples: FloatArray = np.array(array, dtype=np.float64)
+    samples: Float64Array = np.array(array, dtype=np.float64)
     if not np.isfinite(samples).all():
         raise ValueError("signal must contain only finite values; fill gaps before filtering")
     return samples

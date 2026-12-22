@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import Float64Array
 from scipy import ndimage
 
-from ..array_types import FloatArray
 from ..sliding_window_filter import SlidingWindowFilter
 
 
@@ -28,6 +28,6 @@ class MovingAverageFilter(SlidingWindowFilter):
     """
 
     @override
-    def _filter(self, samples: FloatArray) -> FloatArray:
+    def _filter(self, samples: Float64Array) -> Float64Array:
         filtered = ndimage.uniform_filter1d(self._pad(samples), self.window_length, axis=0)
         return self._crop(np.asarray(filtered, dtype=np.float64))

@@ -16,19 +16,19 @@ from signal_filter import (
     ChebyshevType1Filter,
     ChebyshevType2Filter,
     EllipticFilter,
-    FloatArray,
+    Float64Array,
     IIRFilter,
     NotchFilter,
     Phase,
 )
 
-type Sinusoid = Callable[[float], FloatArray]
+type Sinusoid = Callable[[float], Float64Array]
 
 SAMPLING_RATE: float = 200.0
 CAUSAL: Phase = Phase.CAUSAL
 
 
-def _gain_db(filter_: IIRFilter, *frequencies: float) -> FloatArray:
+def _gain_db(filter_: IIRFilter, *frequencies: float) -> Float64Array:
     return filter_.frequency_response(list(frequencies)).gain_db
 
 
