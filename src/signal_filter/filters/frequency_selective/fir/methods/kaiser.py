@@ -75,7 +75,7 @@ class KaiserFIRFilter(FIRFilter, method=SignalFilterMethod.KAISER_FIR):
                 + f"edges {self.band.edges} within [0, {self.nyquist_frequency}] Hz"
             )
 
-    @property
+    @cached_property
     def taps(self) -> int:
         """
         Get the number of coefficients the specification needs.
@@ -85,22 +85,16 @@ class KaiserFIRFilter(FIRFilter, method=SignalFilterMethod.KAISER_FIR):
         int
             The filter length, odd.
         """
-        return self._kaiser_parameters[0]
-
-    @cached_property
-    def _kaiser_parameters(self) -> tuple[int, float]:
-        taps, beta = signal.kaiserord(
-            self.attenuation, self.transition_width / self.nyquist_frequency
-        )
+        taps, _ = signal.kaiserord(self.attenuation, self.transition_width / self.nyquist_frequency)
         # An odd length keeps the delay a whole number of samples and allows highpass designs.
-        return int(taps) | 1, float(beta)
+        return int(taps) | 1
 
     @override
     def _design(self) -> Float64Array:
-        taps, beta = self._kaiser_parameters
+        beta = float(signal.kaiser_beta(self.attenuation))
         return np.asarray(
             signal.firwin(
-                taps,
+                self.taps,
                 self._band_edges(self.band),
                 window=("kaiser", beta),
                 pass_zero=self._band_name(self.band.band_type),
