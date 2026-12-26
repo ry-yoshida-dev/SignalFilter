@@ -41,7 +41,7 @@ jobs:
           echo dataclass-initializer
       # Resolves the direct dependencies of pyproject.toml to their declared floors.
       - run: >-
-          uv pip install --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
+          uv pip install --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/ --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
           --resolution lowest-direct
           --editable .
           "pytest>=9.2"
