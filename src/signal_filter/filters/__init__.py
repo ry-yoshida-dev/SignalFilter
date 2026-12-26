@@ -19,7 +19,9 @@ from .frequency_selective import (
     WindowFIRFilter,
     WindowFunction,
 )
+from .method import SignalFilterMethod
 from .signal_filter import SignalFilter
+from .signal_filter_config import SignalFilterConfig
 from .sliding_window import (
     Boundary,
     HampelFilter,
@@ -51,6 +53,8 @@ __all__ = [
     "Phase",
     "SavitzkyGolayFilter",
     "SignalFilter",
+    "SignalFilterConfig",
+    "SignalFilterMethod",
     "SlidingWindowFilter",
     "WindowFIRFilter",
     "WindowFunction",

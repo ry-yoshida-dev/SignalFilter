@@ -8,6 +8,7 @@ from array_type import BoolArray, Float64Array
 from numpy.typing import ArrayLike
 from parameter_validator import ParameterValidator
 
+from ...method import SignalFilterMethod
 from ...samples import as_samples
 from ..filter import SlidingWindowFilter
 
@@ -18,7 +19,7 @@ _CHUNK_ELEMENTS: int = 1 << 22
 
 
 @dataclass(frozen=True, kw_only=True)
-class HampelFilter(SlidingWindowFilter):
+class HampelFilter(SlidingWindowFilter, method=SignalFilterMethod.HAMPEL):
     """
     Replace outliers with the median of the window centered on them.
 

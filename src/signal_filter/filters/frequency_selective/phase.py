@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum, auto
+from enum import Enum
 
 
 class Phase(Enum):
@@ -22,5 +22,5 @@ class Phase(Enum):
         delay.
     """
 
-    ZERO = auto()
-    CAUSAL = auto()
+    ZERO = "zero"
+    CAUSAL = "causal"

@@ -9,7 +9,8 @@ Pytest suite, laid out like `src/signal_filter`. Besides input handling it check
 | Component | Description |
 | --------- | ----------- |
 | [`conftest.py`](./conftest.py) | Every concrete filter as a parametrized fixture, and test sinusoids |
-| [`filters/`](./filters/README.md) | Every filter family |
+| [`test_config_presets.py`](./test_config_presets.py) | Every packaged preset builds its filter with the default settings |
+| [`filters/`](./filters/README.md) | Every filter family and `SignalFilterConfig` |
 
 ## Examples
 

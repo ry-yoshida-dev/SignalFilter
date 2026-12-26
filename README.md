@@ -70,6 +70,29 @@ velocity = SavitzkyGolayFilter(
 ).apply(recording)  # per second
 ```
 
+Build a filter from a config section, as in a Hydra application. Every filter has a preset in [src/signal_filter/config/](src/signal_filter/config/README.md) to copy from:
+
+```yaml
+bandpass:
+  method: Butterworth
+  parameters:
+    band:
+      band_type: bandpass
+      lower_edge: 0.5
+      upper_edge: 40.0
+    sampling_rate: 250.0
+    order: 4
+```
+
+```python
+from dictconfig_handler import DictConfigHandler
+
+from signal_filter import SignalFilterConfig
+
+config = DictConfigHandler(cfg).build_dataclass(SignalFilterConfig, "bandpass")
+cleaned = config.build_filter().apply(recording)
+```
+
 ## Development
 
 [docs/draw_filters_figure.py](docs/draw_filters_figure.py) redraws the figure above. It declares its own dependencies, including [MatplotlibUtilities](https://github.com/ry-yoshida-dev/MatplotlibUtilities), so the package does not depend on them:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum, auto
+from enum import Enum
 
 
 class BandType(Enum):
@@ -21,10 +21,10 @@ class BandType(Enum):
         Outside two edges.
     """
 
-    LOWPASS = auto()
-    HIGHPASS = auto()
-    BANDPASS = auto()
-    BANDSTOP = auto()
+    LOWPASS = "lowpass"
+    HIGHPASS = "highpass"
+    BANDPASS = "bandpass"
+    BANDSTOP = "bandstop"
 
     @property
     def edge_count(self) -> int:

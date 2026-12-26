@@ -1,0 +1,4 @@
+method: Median
+parameters:
+  window_length: 5
+  boundary: reflect

@@ -8,11 +8,12 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 from scipy import signal
 
+from ....method import SignalFilterMethod
 from ..filter import IIRFilter
 
 
 @dataclass(frozen=True, kw_only=True)
-class NotchFilter(IIRFilter):
+class NotchFilter(IIRFilter, method=SignalFilterMethod.NOTCH):
     """
     Second-order filter that removes one frequency, such as power-line hum.
 

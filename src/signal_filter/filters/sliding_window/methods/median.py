@@ -7,11 +7,12 @@ import numpy as np
 from array_type import Float64Array
 from scipy import ndimage
 
+from ...method import SignalFilterMethod
 from ..filter import SlidingWindowFilter
 
 
 @dataclass(frozen=True, kw_only=True)
-class MedianFilter(SlidingWindowFilter):
+class MedianFilter(SlidingWindowFilter, method=SignalFilterMethod.MEDIAN):
     """
     Median of the window centered on each sample.
 

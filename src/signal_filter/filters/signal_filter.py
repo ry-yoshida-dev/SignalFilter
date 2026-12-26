@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from typing import ClassVar
 
 from array_type import Float64Array
 from numpy.typing import ArrayLike
 
+from .method import SignalFilterMethod
 from .samples import as_samples
 
 
@@ -20,7 +22,53 @@ class SignalFilter(ABC):
     (``(n_samples,)``, ``(n_samples, n_channels)``, or more). Filters are
     immutable and keep no state between calls, so one instance can filter any
     number of signals.
+
+    A concrete filter names its method in the class statement, such as
+    ``class ButterworthFilter(IIRFilter, method=SignalFilterMethod.BUTTERWORTH)``,
+    which registers it so that ``SignalFilterConfig`` can build it from a config
+    section. Abstract families and one-off subclasses pass no method and are not
+    registered.
+
+    Attributes
+    ----------
+    method : SignalFilterMethod
+        The method of a registered filter.
     """
+
+    method: ClassVar[SignalFilterMethod]
+    _types: ClassVar[dict[SignalFilterMethod, type[SignalFilter]]] = {}
+
+    def __init_subclass__(cls, *, method: SignalFilterMethod | None = None) -> None:
+        """Register a concrete filter under its method."""
+        super().__init_subclass__()
+        if method is None:
+            return
+        if method in SignalFilter._types:
+            raise TypeError(f"{method.value} already has a filter")
+        cls.method = method
+        SignalFilter._types[method] = cls
+
+    @staticmethod
+    def type_of(method: SignalFilterMethod) -> type[SignalFilter]:
+        """
+        Get the filter registered for a method.
+
+        Parameters
+        ----------
+        method : SignalFilterMethod
+            The method.
+
+        Returns
+        -------
+        type[SignalFilter]
+            The registered filter.
+
+        Raises
+        ------
+        KeyError
+            If no filter is registered for the method.
+        """
+        return SignalFilter._types[method]
 
     @property
     @abstractmethod

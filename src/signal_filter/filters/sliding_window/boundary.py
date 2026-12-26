@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum, auto
+from enum import Enum
 
 
 class Boundary(Enum):
@@ -22,6 +22,6 @@ class Boundary(Enum):
         cover whole periods.
     """
 
-    REFLECT = auto()
-    NEAREST = auto()
-    WRAP = auto()
+    REFLECT = "reflect"
+    NEAREST = "nearest"
+    WRAP = "wrap"

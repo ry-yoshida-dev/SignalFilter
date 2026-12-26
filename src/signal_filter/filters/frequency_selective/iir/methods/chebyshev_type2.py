@@ -8,12 +8,13 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 from scipy import signal
 
+from ....method import SignalFilterMethod
 from ...band import Band
 from ..filter import IIRFilter
 
 
 @dataclass(frozen=True, kw_only=True)
-class ChebyshevType2Filter(IIRFilter):
+class ChebyshevType2Filter(IIRFilter, method=SignalFilterMethod.CHEBYSHEV_TYPE2):
     """
     Flat passband and a stopband that never rises above ``-stopband_attenuation`` dB.
 

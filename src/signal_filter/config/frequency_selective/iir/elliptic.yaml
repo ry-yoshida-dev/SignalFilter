@@ -1,0 +1,11 @@
+method: Elliptic
+parameters:
+  band:
+    band_type: lowpass
+    lower_edge: null
+    upper_edge: 30.0
+  sampling_rate: 250.0
+  phase: zero
+  order: 4
+  passband_ripple: 1.0
+  stopband_attenuation: 40.0

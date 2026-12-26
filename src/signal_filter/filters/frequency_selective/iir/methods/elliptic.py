@@ -8,12 +8,13 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 from scipy import signal
 
+from ....method import SignalFilterMethod
 from ...band import Band
 from ..filter import IIRFilter
 
 
 @dataclass(frozen=True, kw_only=True)
-class EllipticFilter(IIRFilter):
+class EllipticFilter(IIRFilter, method=SignalFilterMethod.ELLIPTIC):
     """
     Steepest roll-off for a given order, with ripple in both passband and stopband.
 

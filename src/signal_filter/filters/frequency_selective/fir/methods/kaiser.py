@@ -9,12 +9,13 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 from scipy import signal
 
+from ....method import SignalFilterMethod
 from ...band import Band
 from ..filter import FIRFilter
 
 
 @dataclass(frozen=True, kw_only=True)
-class KaiserFIRFilter(FIRFilter):
+class KaiserFIRFilter(FIRFilter, method=SignalFilterMethod.KAISER_FIR):
     """
     FIR filter designed from its specification with the Kaiser window method.
 

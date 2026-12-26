@@ -8,13 +8,14 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 from scipy import signal
 
+from .....method import SignalFilterMethod
 from ....band import Band
 from ...filter import IIRFilter
 from .normalization import BesselNormalization
 
 
 @dataclass(frozen=True, kw_only=True)
-class BesselFilter(IIRFilter):
+class BesselFilter(IIRFilter, method=SignalFilterMethod.BESSEL):
     """
     Nearly constant group delay in the passband, with the gentlest roll-off.
 

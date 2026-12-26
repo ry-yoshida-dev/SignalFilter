@@ -1,0 +1,10 @@
+method: KaiserFIR
+parameters:
+  band:
+    band_type: lowpass
+    lower_edge: null
+    upper_edge: 30.0
+  sampling_rate: 250.0
+  phase: zero
+  transition_width: 5.0
+  attenuation: 60.0

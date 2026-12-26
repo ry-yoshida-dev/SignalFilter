@@ -1,0 +1,5 @@
+method: Hampel
+parameters:
+  window_length: 11
+  boundary: reflect
+  threshold: 3.0

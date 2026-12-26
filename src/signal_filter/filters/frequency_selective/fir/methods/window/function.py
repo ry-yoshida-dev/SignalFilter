@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum, auto
+from enum import Enum
 
 
 class WindowFunction(Enum):
@@ -23,8 +23,8 @@ class WindowFunction(Enum):
         About 92 dB of attenuation with the widest transition.
     """
 
-    RECTANGULAR = auto()
-    HANN = auto()
-    HAMMING = auto()
-    BLACKMAN = auto()
-    BLACKMAN_HARRIS = auto()
+    RECTANGULAR = "rectangular"
+    HANN = "hann"
+    HAMMING = "hamming"
+    BLACKMAN = "blackman"
+    BLACKMAN_HARRIS = "blackman_harris"

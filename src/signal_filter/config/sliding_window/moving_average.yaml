@@ -1,0 +1,4 @@
+method: MovingAverage
+parameters:
+  window_length: 5
+  boundary: reflect

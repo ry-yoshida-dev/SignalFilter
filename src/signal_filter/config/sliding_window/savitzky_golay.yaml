@@ -1,0 +1,7 @@
+method: SavitzkyGolay
+parameters:
+  window_length: 11
+  boundary: reflect
+  polynomial_order: 2
+  derivative: 0
+  sample_spacing: 1.0

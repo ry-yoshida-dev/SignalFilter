@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum, auto
+from enum import Enum
 
 
 class BesselNormalization(Enum):
@@ -20,6 +20,6 @@ class BesselNormalization(Enum):
         The group delay in the passband is ``1 / (2 pi cutoff)`` seconds.
     """
 
-    MAGNITUDE = auto()
-    PHASE = auto()
-    DELAY = auto()
+    MAGNITUDE = "magnitude"
+    PHASE = "phase"
+    DELAY = "delay"

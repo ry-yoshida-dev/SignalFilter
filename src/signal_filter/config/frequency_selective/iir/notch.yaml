@@ -1,0 +1,6 @@
+method: Notch
+parameters:
+  frequency: 50.0
+  sampling_rate: 250.0
+  phase: zero
+  quality_factor: 30.0

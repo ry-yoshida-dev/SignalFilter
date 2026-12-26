@@ -8,13 +8,14 @@ from array_type import Float64Array
 from parameter_validator import ParameterValidator
 from scipy import signal
 
+from .....method import SignalFilterMethod
 from ....band import Band
 from ...filter import FIRFilter
 from .function import WindowFunction
 
 
 @dataclass(frozen=True, kw_only=True)
-class WindowFIRFilter(FIRFilter):
+class WindowFIRFilter(FIRFilter, method=SignalFilterMethod.WINDOW_FIR):
     """
     FIR filter designed by tapering the ideal response with a window function.
 
