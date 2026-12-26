@@ -2,33 +2,31 @@
 
 from array_type import BoolArray, Complex128Array, Float64Array
 
-from .band import Band
-from .band_type import BandType
-from .boundary import Boundary
-from .frequency_response import FrequencyResponse
-from .frequency_selective_filter import FrequencySelectiveFilter
-from .frequency_selective_filters import (
+from .filters import (
+    Band,
+    BandType,
     BesselFilter,
     BesselNormalization,
+    Boundary,
     ButterworthFilter,
     ChebyshevType1Filter,
     ChebyshevType2Filter,
     EllipticFilter,
     FIRFilter,
+    FrequencyResponse,
+    FrequencySelectiveFilter,
+    HampelFilter,
     IIRFilter,
     KaiserFIRFilter,
-    NotchFilter,
-    WindowFIRFilter,
-    WindowFunction,
-)
-from .phase import Phase
-from .signal_filter import SignalFilter
-from .sliding_window_filter import SlidingWindowFilter
-from .sliding_window_filters import (
-    HampelFilter,
     MedianFilter,
     MovingAverageFilter,
+    NotchFilter,
+    Phase,
     SavitzkyGolayFilter,
+    SignalFilter,
+    SlidingWindowFilter,
+    WindowFIRFilter,
+    WindowFunction,
 )
 
 __all__ = [

@@ -6,9 +6,9 @@ SignalFilter (`signal_filter`) is a typed Python package for filtering sampled s
 
 | Category | Filters | Use for |
 | -------- | ------- | ------- |
-| [IIR](src/signal_filter/frequency_selective_filters/iir_filters/README.md) | `ButterworthFilter`, `ChebyshevType1Filter`, `ChebyshevType2Filter`, `EllipticFilter`, `BesselFilter`, `NotchFilter` | Lowpass, highpass, bandpass, and bandstop with few coefficients; removing one frequency such as power-line hum |
-| [FIR](src/signal_filter/frequency_selective_filters/fir_filters/README.md) | `WindowFIRFilter`, `KaiserFIRFilter` | Linear-phase band filters, also designed from a transition width and an attenuation |
-| [Sliding window](src/signal_filter/sliding_window_filters/README.md) | `MovingAverageFilter`, `MedianFilter`, `SavitzkyGolayFilter`, `HampelFilter` | Smoothing, smoothed derivatives, and removing impulses and outliers |
+| [IIR](src/signal_filter/filters/frequency_selective/iir/methods/README.md) | `ButterworthFilter`, `ChebyshevType1Filter`, `ChebyshevType2Filter`, `EllipticFilter`, `BesselFilter`, `NotchFilter` | Lowpass, highpass, bandpass, and bandstop with few coefficients; removing one frequency such as power-line hum |
+| [FIR](src/signal_filter/filters/frequency_selective/fir/methods/README.md) | `WindowFIRFilter`, `KaiserFIRFilter` | Linear-phase band filters, also designed from a transition width and an attenuation |
+| [Sliding window](src/signal_filter/filters/sliding_window/methods/README.md) | `MovingAverageFilter`, `MedianFilter`, `SavitzkyGolayFilter`, `HampelFilter` | Smoothing, smoothed derivatives, and removing impulses and outliers |
 
 IIR and FIR filters run with `Phase.ZERO` (forward and backward: no delay, squared magnitude) or `Phase.CAUSAL` (forward only, as in real time), and report their `frequency_response`. Sliding window filters center their window on each sample and fill it beyond the ends as `Boundary` says.
 
