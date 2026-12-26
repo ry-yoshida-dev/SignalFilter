@@ -38,14 +38,21 @@ jobs:
       - run: uv venv --python ${{ matrix.python-version }}
       # DictConfigHandler requires DataclassInitializer without a revision; keep it at the pinned one.
       - run: >-
-          echo "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@2d80f056935ae545f61230bdefd7dbf47382bf65"
-          > "$RUNNER_TEMP/overrides.txt"
+          echo dataclass-initializer
       # Resolves the direct dependencies of pyproject.toml to their declared floors.
       - run: >-
-          uv pip install
+          uv pip install --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
           --resolution lowest-direct
-          --overrides "$RUNNER_TEMP/overrides.txt"
           --editable .
           "pytest>=9.2"
-          "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@96b0b584648362812e3e9eb847f93c3fbbb1a67f"
+          dictconfig-handler
       - run: .venv/bin/python -m pytest
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build --wheel
+      - run: uv venv --python 3.12
+      - run: uv pip install dist/*.whl --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
+      - run: .venv/bin/python -c "import signal_filter"
