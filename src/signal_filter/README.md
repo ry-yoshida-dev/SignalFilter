@@ -9,7 +9,6 @@ Package root. `SignalFilter` is the abstract filter every class implements; its 
 | Component | Description |
 | --------- | ----------- |
 | [`_samples.py`](./_samples.py) | Private conversion and validation of input signals |
-| [`_parameters.py`](./_parameters.py) | Private validation of filter parameters |
 | [`signal_filter.py`](./signal_filter.py) | Abstract filter (`SignalFilter`) |
 | [`frequency_selective_filter.py`](./frequency_selective_filter.py) | Abstract filter designed in the frequency domain (`FrequencySelectiveFilter`) |
 | [`band.py`](./band.py) | Frequency band to pass or reject (`Band`) |

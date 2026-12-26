@@ -5,6 +5,7 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import signal
 
 from ..iir_filter import IIRFilter
@@ -28,6 +29,8 @@ class NotchFilter(IIRFilter):
 
     Raises
     ------
+    TypeError
+        If ``frequency`` or ``quality_factor`` is not a real number.
     ValueError
         If ``sampling_rate`` is invalid, ``frequency`` is not strictly between 0
         and the Nyquist frequency, or ``quality_factor`` is not positive and finite.
@@ -40,7 +43,8 @@ class NotchFilter(IIRFilter):
     def __post_init__(self) -> None:
         super().__post_init__()
         self._require_below_nyquist(self.frequency, "frequency")
-        if not (np.isfinite(self.quality_factor) and self.quality_factor > 0.0):
+        ParameterValidator.require_finite_numbers(quality_factor=self.quality_factor)
+        if self.quality_factor <= 0.0:
             raise ValueError(
                 f"quality_factor must be positive and finite, got {self.quality_factor}"
             )

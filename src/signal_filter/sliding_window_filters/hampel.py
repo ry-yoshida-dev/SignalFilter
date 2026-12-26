@@ -6,6 +6,7 @@ from typing import override
 import numpy as np
 from array_type import BoolArray, Float64Array
 from numpy.typing import ArrayLike
+from parameter_validator import ParameterValidator
 
 from .._samples import as_samples
 from ..sliding_window_filter import SlidingWindowFilter
@@ -40,7 +41,7 @@ class HampelFilter(SlidingWindowFilter):
     Raises
     ------
     TypeError
-        If ``window_length`` is not an integer.
+        If ``window_length`` is not an integer or ``threshold`` not a real number.
     ValueError
         If ``window_length`` is not a positive odd number, or ``threshold`` is
         negative or not finite.
@@ -51,7 +52,8 @@ class HampelFilter(SlidingWindowFilter):
     @override
     def __post_init__(self) -> None:
         super().__post_init__()
-        if not (np.isfinite(self.threshold) and self.threshold >= 0.0):
+        ParameterValidator.require_finite_numbers(threshold=self.threshold)
+        if self.threshold < 0.0:
             raise ValueError(f"threshold must be non-negative and finite, got {self.threshold}")
 
     def detect(self, signal: ArrayLike) -> BoolArray:

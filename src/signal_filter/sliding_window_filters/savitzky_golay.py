@@ -5,9 +5,9 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import signal
 
-from .._parameters import require_integer
 from ..sliding_window_filter import SlidingWindowFilter
 
 
@@ -40,7 +40,7 @@ class SavitzkyGolayFilter(SlidingWindowFilter):
     ------
     TypeError
         If ``window_length``, ``polynomial_order``, or ``derivative`` is not an
-        integer.
+        integer, or ``sample_spacing`` is not a real number.
     ValueError
         If ``window_length`` is not a positive odd number greater than
         ``polynomial_order``, ``polynomial_order`` or ``derivative`` is negative,
@@ -55,8 +55,10 @@ class SavitzkyGolayFilter(SlidingWindowFilter):
     @override
     def __post_init__(self) -> None:
         super().__post_init__()
-        require_integer(self.polynomial_order, "polynomial_order")
-        require_integer(self.derivative, "derivative")
+        ParameterValidator.require_integers(
+            polynomial_order=self.polynomial_order, derivative=self.derivative
+        )
+        ParameterValidator.require_finite_numbers(sample_spacing=self.sample_spacing)
         if not 0 <= self.polynomial_order < self.window_length:
             raise ValueError(
                 "polynomial_order must be non-negative and smaller than window_length "
@@ -67,7 +69,7 @@ class SavitzkyGolayFilter(SlidingWindowFilter):
                 "derivative must be non-negative and at most polynomial_order "
                 + f"{self.polynomial_order}, got {self.derivative}"
             )
-        if not (np.isfinite(self.sample_spacing) and self.sample_spacing > 0.0):
+        if self.sample_spacing <= 0.0:
             raise ValueError(
                 f"sample_spacing must be positive and finite, got {self.sample_spacing}"
             )

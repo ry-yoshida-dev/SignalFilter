@@ -5,6 +5,7 @@ from typing import Literal, override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import signal
 
 from ...band import Band
@@ -32,7 +33,8 @@ class BesselFilter(IIRFilter):
     Raises
     ------
     TypeError
-        If ``order`` is not an integer.
+        If ``order`` is not an integer or ``normalization`` not a
+        ``BesselNormalization``.
     ValueError
         If ``sampling_rate`` is invalid, a band edge is not below the Nyquist
         frequency, or ``order`` is smaller than 1.
@@ -47,6 +49,7 @@ class BesselFilter(IIRFilter):
         super().__post_init__()
         self._require_band(self.band)
         self._require_order(self.order)
+        ParameterValidator.require_instances(BesselNormalization, normalization=self.normalization)
 
     @override
     def _design(self) -> Float64Array:

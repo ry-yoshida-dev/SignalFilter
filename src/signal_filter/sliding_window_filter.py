@@ -8,8 +8,8 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 
-from ._parameters import require_integer
 from .boundary import Boundary
 from .signal_filter import SignalFilter
 
@@ -32,7 +32,7 @@ class SlidingWindowFilter(SignalFilter, ABC):
     Raises
     ------
     TypeError
-        If ``window_length`` is not an integer.
+        If ``window_length`` is not an integer or ``boundary`` not a ``Boundary``.
     ValueError
         If ``window_length`` is not a positive odd number.
     """
@@ -41,7 +41,8 @@ class SlidingWindowFilter(SignalFilter, ABC):
     boundary: Boundary = Boundary.REFLECT
 
     def __post_init__(self) -> None:
-        require_integer(self.window_length, "window_length")
+        ParameterValidator.require_integers(window_length=self.window_length)
+        ParameterValidator.require_instances(Boundary, boundary=self.boundary)
         if self.window_length < 1 or self.window_length % 2 == 0:
             raise ValueError(f"window_length must be positive and odd, got {self.window_length}")
 

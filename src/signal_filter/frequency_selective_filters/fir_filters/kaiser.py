@@ -6,6 +6,7 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import signal
 
 from ...band import Band
@@ -37,6 +38,8 @@ class KaiserFIRFilter(FIRFilter):
 
     Raises
     ------
+    TypeError
+        If ``attenuation`` or ``transition_width`` is not a real number.
     ValueError
         If ``sampling_rate`` is invalid, ``attenuation`` is not positive and
         finite, ``transition_width`` is not positive, or a transition does not
@@ -51,9 +54,12 @@ class KaiserFIRFilter(FIRFilter):
     def __post_init__(self) -> None:
         super().__post_init__()
         self._require_band(self.band)
-        if not (np.isfinite(self.attenuation) and self.attenuation > 0.0):
+        ParameterValidator.require_finite_numbers(
+            attenuation=self.attenuation, transition_width=self.transition_width
+        )
+        if self.attenuation <= 0.0:
             raise ValueError(f"attenuation must be positive and finite, got {self.attenuation}")
-        if not (np.isfinite(self.transition_width) and self.transition_width > 0.0):
+        if self.transition_width <= 0.0:
             raise ValueError(
                 f"transition_width must be positive and finite, got {self.transition_width}"
             )

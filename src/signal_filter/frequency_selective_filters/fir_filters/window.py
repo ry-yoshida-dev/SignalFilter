@@ -5,9 +5,9 @@ from typing import Literal, override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import signal
 
-from ..._parameters import require_integer
 from ...band import Band
 from ..fir_filter import FIRFilter
 from ..window_function import WindowFunction
@@ -34,7 +34,7 @@ class WindowFIRFilter(FIRFilter):
     Raises
     ------
     TypeError
-        If ``taps`` is not an integer.
+        If ``taps`` is not an integer or ``window_function`` not a ``WindowFunction``.
     ValueError
         If ``sampling_rate`` is invalid, a band edge is not below the Nyquist
         frequency, or ``taps`` is not an odd number of at least 3.
@@ -48,7 +48,8 @@ class WindowFIRFilter(FIRFilter):
     def __post_init__(self) -> None:
         super().__post_init__()
         self._require_band(self.band)
-        require_integer(self.taps, "taps")
+        ParameterValidator.require_integers(taps=self.taps)
+        ParameterValidator.require_instances(WindowFunction, window_function=self.window_function)
         if self.taps < 3 or self.taps % 2 == 0:
             raise ValueError(f"taps must be odd and at least 3, got {self.taps}")
 

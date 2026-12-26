@@ -5,6 +5,7 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import signal
 
 from ...band import Band
@@ -34,7 +35,7 @@ class EllipticFilter(IIRFilter):
     Raises
     ------
     TypeError
-        If ``order`` is not an integer.
+        If ``order`` is not an integer, or the ripple or attenuation not a real number.
     ValueError
         If ``sampling_rate`` is invalid, a band edge is not below the Nyquist
         frequency, ``order`` is smaller than 1, the ripple or attenuation is not
@@ -51,14 +52,14 @@ class EllipticFilter(IIRFilter):
         super().__post_init__()
         self._require_band(self.band)
         self._require_order(self.order)
-        if not (np.isfinite(self.passband_ripple) and self.passband_ripple > 0.0):
+        ParameterValidator.require_finite_numbers(
+            passband_ripple=self.passband_ripple, stopband_attenuation=self.stopband_attenuation
+        )
+        if self.passband_ripple <= 0.0:
             raise ValueError(
                 f"passband_ripple must be positive and finite, got {self.passband_ripple}"
             )
-        if not (
-            np.isfinite(self.stopband_attenuation)
-            and self.stopband_attenuation > self.passband_ripple
-        ):
+        if self.stopband_attenuation <= self.passband_ripple:
             raise ValueError(
                 "stopband_attenuation must be finite and exceed passband_ripple "
                 + f"{self.passband_ripple}, got {self.stopband_attenuation}"

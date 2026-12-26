@@ -9,9 +9,9 @@ from typing import override
 
 import numpy as np
 from array_type import Complex128Array, Float64Array
+from parameter_validator import ParameterValidator
 from scipy import signal
 
-from .._parameters import require_integer
 from ..frequency_selective_filter import FrequencySelectiveFilter
 
 
@@ -51,7 +51,7 @@ class IIRFilter(FrequencySelectiveFilter, ABC):
         ValueError
             If it is smaller than 1.
         """
-        require_integer(order, "order")
+        ParameterValidator.require_integers(order=order)
         if order < 1:
             raise ValueError(f"order must be at least 1, got {order}")
 

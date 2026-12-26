@@ -9,6 +9,7 @@ from typing import Literal, override
 import numpy as np
 from array_type import Complex128Array, Float64Array
 from numpy.typing import ArrayLike
+from parameter_validator import ParameterValidator
 
 from .band import Band
 from .band_type import BandType
@@ -37,6 +38,8 @@ class FrequencySelectiveFilter(SignalFilter, ABC):
 
     Raises
     ------
+    TypeError
+        If ``sampling_rate`` is not a real number or ``phase`` not a ``Phase``.
     ValueError
         If ``sampling_rate`` is not positive and finite.
     """
@@ -45,7 +48,9 @@ class FrequencySelectiveFilter(SignalFilter, ABC):
     phase: Phase = Phase.ZERO
 
     def __post_init__(self) -> None:
-        if not (np.isfinite(self.sampling_rate) and self.sampling_rate > 0.0):
+        ParameterValidator.require_finite_numbers(sampling_rate=self.sampling_rate)
+        ParameterValidator.require_instances(Phase, phase=self.phase)
+        if self.sampling_rate <= 0.0:
             raise ValueError(f"sampling_rate must be positive and finite, got {self.sampling_rate}")
 
     @property
@@ -128,9 +133,12 @@ class FrequencySelectiveFilter(SignalFilter, ABC):
 
         Raises
         ------
+        TypeError
+            If it is not a real number.
         ValueError
             If it does not.
         """
+        ParameterValidator.require_finite_numbers(**{name: frequency})
         if not 0.0 < frequency < self.nyquist_frequency:
             raise ValueError(
                 f"{name} must lie strictly between 0 and the Nyquist frequency "
@@ -143,9 +151,12 @@ class FrequencySelectiveFilter(SignalFilter, ABC):
 
         Raises
         ------
+        TypeError
+            If ``band`` is not a ``Band``.
         ValueError
             If one does not.
         """
+        ParameterValidator.require_instances(Band, band=band)
         for edge in band.edges:
             self._require_below_nyquist(edge, "band edge")
 

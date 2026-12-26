@@ -5,6 +5,7 @@ from typing import override
 
 import numpy as np
 from array_type import Float64Array
+from parameter_validator import ParameterValidator
 from scipy import signal
 
 from ...band import Band
@@ -31,7 +32,7 @@ class ChebyshevType1Filter(IIRFilter):
     Raises
     ------
     TypeError
-        If ``order`` is not an integer.
+        If ``order`` is not an integer or ``passband_ripple`` not a real number.
     ValueError
         If ``sampling_rate`` is invalid, a band edge is not below the Nyquist
         frequency, ``order`` is smaller than 1, or ``passband_ripple`` is not
@@ -47,7 +48,8 @@ class ChebyshevType1Filter(IIRFilter):
         super().__post_init__()
         self._require_band(self.band)
         self._require_order(self.order)
-        if not (np.isfinite(self.passband_ripple) and self.passband_ripple > 0.0):
+        ParameterValidator.require_finite_numbers(passband_ripple=self.passband_ripple)
+        if self.passband_ripple <= 0.0:
             raise ValueError(
                 f"passband_ripple must be positive and finite, got {self.passband_ripple}"
             )
