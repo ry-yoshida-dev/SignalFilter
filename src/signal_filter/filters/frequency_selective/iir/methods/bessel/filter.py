@@ -1,3 +1,5 @@
+"""BesselFilter, an IIR filter with nearly constant group delay."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

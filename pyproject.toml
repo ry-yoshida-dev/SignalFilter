@@ -76,8 +76,8 @@ mypy_path = "src"
 include = ["src", "tests"]
 exclude = [".venv", "build", "docs"]
 typeCheckingMode = "recommended"
+# NumPy and SciPy stubs return Any from many functions; writing Any stays an error.
 reportAny = false
-reportExplicitAny = false
 reportUnusedCallResult = false
 
 [tool.ruff]
@@ -85,12 +85,12 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B", "N", "SIM", "RUF", "D"]
-# Only public classes, methods, and functions need docstrings, and multi-line ones are the local style.
-ignore = ["D100", "D104", "D105", "D200"]
+select = ["E", "F", "W", "I", "UP", "B", "N", "SIM", "RUF", "D", "ANN", "ISC001", "ISC002", "PGH003"]
+# Multi-line one-sentence docstrings are the local style.
+ignore = ["D200"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["D"]
+"tests/**" = ["D100", "D101", "D102", "D103", "D104"]

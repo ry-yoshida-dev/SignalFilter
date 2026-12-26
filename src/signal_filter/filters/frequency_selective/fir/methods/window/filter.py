@@ -1,3 +1,5 @@
+"""WindowFIRFilter, an FIR filter of a given length tapered by a window function."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

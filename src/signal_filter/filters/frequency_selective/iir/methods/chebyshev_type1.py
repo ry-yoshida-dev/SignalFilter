@@ -1,3 +1,5 @@
+"""ChebyshevType1Filter, an IIR filter with passband ripple."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -48,6 +48,7 @@ class FrequencySelectiveFilter(SignalFilter, ABC):
     phase: Phase = Phase.ZERO
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_finite_numbers(sampling_rate=self.sampling_rate)
         ParameterValidator.require_instances(Phase, phase=self.phase)
         if self.sampling_rate <= 0.0:

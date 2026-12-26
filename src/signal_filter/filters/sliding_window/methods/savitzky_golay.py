@@ -1,3 +1,5 @@
+"""SavitzkyGolayFilter, a polynomial fitted to a centered window."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

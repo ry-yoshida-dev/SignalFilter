@@ -1,3 +1,5 @@
+"""NotchFilter, an IIR filter that removes one frequency."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

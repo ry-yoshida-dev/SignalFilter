@@ -1,3 +1,5 @@
+"""HampelFilter, which replaces outliers with the median of their window."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

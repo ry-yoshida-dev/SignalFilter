@@ -45,6 +45,7 @@ class Band:
     upper_edge: float | None = None
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_instances(BandType, band_type=self.band_type)
         match self.band_type:
             case BandType.LOWPASS:

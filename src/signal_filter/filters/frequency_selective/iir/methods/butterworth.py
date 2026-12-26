@@ -1,3 +1,5 @@
+"""ButterworthFilter, an IIR filter with a maximally flat passband."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

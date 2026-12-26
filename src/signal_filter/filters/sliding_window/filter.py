@@ -41,6 +41,7 @@ class SlidingWindowFilter(SignalFilter, ABC):
     boundary: Boundary = Boundary.REFLECT
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_integers(window_length=self.window_length)
         ParameterValidator.require_instances(Boundary, boundary=self.boundary)
         if self.window_length < 1 or self.window_length % 2 == 0:

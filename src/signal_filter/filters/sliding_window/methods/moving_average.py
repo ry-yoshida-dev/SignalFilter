@@ -1,3 +1,5 @@
+"""MovingAverageFilter, the mean of a centered window."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

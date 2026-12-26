@@ -1,3 +1,5 @@
+"""KaiserFIRFilter, an FIR filter designed from its specification with the Kaiser window method."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

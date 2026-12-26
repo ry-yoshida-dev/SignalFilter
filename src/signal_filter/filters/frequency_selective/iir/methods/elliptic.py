@@ -1,3 +1,5 @@
+"""EllipticFilter, an IIR filter with ripple in both bands."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

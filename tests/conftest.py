@@ -40,13 +40,13 @@ def _sinusoid(frequency: float) -> Float64Array:
 
 @pytest.fixture
 def sampling_rate() -> float:
-    """Sampling rate of the test signals in hertz."""
+    """Return the sampling rate of the test signals in hertz."""
     return SAMPLING_RATE
 
 
 @pytest.fixture
 def sinusoid() -> Sinusoid:
-    """Unit sine wave ``sinusoid(frequency)`` of 2000 samples at ``SAMPLING_RATE``."""
+    """Return ``sinusoid(frequency)``, a unit sine wave of 2000 samples at ``SAMPLING_RATE``."""
     return _sinusoid
 
 
