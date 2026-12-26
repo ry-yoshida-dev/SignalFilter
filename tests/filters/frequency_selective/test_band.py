@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import cast
-
 import pytest
 
 from signal_filter import Band, BandType
@@ -41,13 +39,3 @@ def test_invalid_edges_are_rejected(
 ) -> None:
     with pytest.raises(ValueError, match=message):
         Band(band_type, lower_edge, upper_edge)
-
-
-def test_band_type_must_be_a_band_type() -> None:
-    with pytest.raises(TypeError, match="band_type"):
-        Band(cast(BandType, _wrong("lowpass")), upper_edge=5.0)
-
-
-def _wrong(value: object) -> object:
-    """Hide the type of a value so it can be passed where another type is expected."""
-    return value

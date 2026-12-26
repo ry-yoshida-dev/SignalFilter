@@ -11,6 +11,7 @@ from numpy.typing import NDArray
 
 from signal_filter import (
     Band,
+    BandType,
     BesselFilter,
     BesselNormalization,
     Boundary,
@@ -114,6 +115,7 @@ def test_scalar_signal_is_rejected(any_filter: SignalFilter) -> None:
             band=Band.lowpass(5.0), sampling_rate=100.0, phase=cast(Phase, _wrong("zero"))
         ),
         lambda: ButterworthFilter(band=cast(Band, _wrong(5.0)), sampling_rate=100.0),
+        lambda: Band(cast(BandType, _wrong("lowpass")), upper_edge=5.0),
         lambda: BesselFilter(
             band=Band.lowpass(5.0),
             sampling_rate=100.0,
@@ -134,6 +136,7 @@ def test_scalar_signal_is_rejected(any_filter: SignalFilter) -> None:
         "boolean sampling rate",
         "string phase",
         "number band",
+        "string band type",
         "string normalization",
         "string window function",
         "string quality factor",
@@ -141,6 +144,6 @@ def test_scalar_signal_is_rejected(any_filter: SignalFilter) -> None:
         "missing threshold",
     ],
 )
-def test_parameters_of_the_wrong_type_are_rejected(build: Callable[[], SignalFilter]) -> None:
+def test_parameters_of_the_wrong_type_are_rejected(build: Callable[[], object]) -> None:
     with pytest.raises(TypeError):
         build()
