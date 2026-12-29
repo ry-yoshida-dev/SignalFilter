@@ -26,7 +26,8 @@ dependencies = [
     "numpy>=2.2; python_version < '3.14'",
     "numpy>=2.3.2; python_version == '3.14'",
     "numpy>=2.5.2; python_version >= '3.15'",
-    "scipy>=1.15; python_version < '3.14'",
+    # SciPy before 1.15.3 returns wrong medians of short signals, or crashes.
+    "scipy>=1.15.3; python_version < '3.14'",
     "scipy>=1.16.1; python_version == '3.14'",
     "scipy>=1.18.1; python_version >= '3.15'",
     "array-type>=0.1.0",

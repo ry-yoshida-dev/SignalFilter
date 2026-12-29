@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-22T23:21:06.946052Z"
+exclude-newer = "2026-12-22T23:46:58.021314Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -709,7 +709,7 @@ requires-dist = [
     { name = "numpy", marker = "python_full_version == '3.14.*'", specifier = ">=2.3.2" },
     { name = "numpy", marker = "python_full_version >= '3.15'", specifier = ">=2.5.2" },
     { name = "parameter-validator", specifier = ">=0.1.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
-    { name = "scipy", marker = "python_full_version < '3.14'", specifier = ">=1.15" },
+    { name = "scipy", marker = "python_full_version < '3.14'", specifier = ">=1.15.3" },
     { name = "scipy", marker = "python_full_version == '3.14.*'", specifier = ">=1.16.1" },
     { name = "scipy", marker = "python_full_version >= '3.15'", specifier = ">=1.18.1" },
 ]
